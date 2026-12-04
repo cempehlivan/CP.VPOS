@@ -1,4 +1,8 @@
 ## Sürüm Notları
+### v3.8.0
+ - **Önemli güncelleme:** DenizBank, 06.12.2026 itibarıyla Bonus ağındaki kartlarını Maximum ağına taşıyor. Bu nedenle kart bin listesinde DenizBank'a ait tüm Bonus tanımları Maximum olarak güncellendi. DenizBank kartları için `CreditCardBinQuery` artık `cardProgram` olarak `Maximum` döner ve taksit yapabilen bankalar listesi (`banksWithInstallments`) Maximum programındaki bankalara göre oluşur.
+ - DenizBank'ın Maximum bin listesindeki 8 haneli bin'ler kart bin listesine eklendi.
+ - HalkOde, IQmoney, Parolapara, PayBull, QNBPay, Sipay ve Vepara entegrasyonları ortak `CCPaymentVirtualPOSService` sınıfından türetildi; aynı altyapıyı kullanan bu ödeme kuruluşlarındaki tekrarlanan kod tek yerde toplandı. Kullanım şeklinde değişiklik yoktur. Bu kapsamda 3D ödeme tamamlama isteğinde daha önce yalnızca Sipay'de gönderilen `app_lang=tr` parametresi artık tüm bu ödeme kuruluşlarında gönderiliyor.
 ### v3.7.0
  - **Önemli güncelleme:** Tüm banka ve ödeme kuruluşu entegrasyonlarında sertifika doğrulamasını kapatan `ServicePointManager.ServerCertificateValidationCallback` ataması kaldırıldı. Bu ayar statik olduğu için kütüphaneyi kullanan uygulamanın tamamındaki HTTPS trafiğinde sertifika doğrulamasını devre dışı bırakıyordu. Sertifikası geçersiz bir banka ucu ile çalışıyorsanız istekler artık hata verecektir.
  - Alternatif Bank sanal pos erişim adresi, sunucu sertifikasıyla uyumlu olan `sanalpos.alternatifbank.com.tr` adresine güncellendi. Eski `sanalpos.abank.com.tr` adresi aynı sunucuya işaret etmesine rağmen sertifika bu adı kapsamıyordu.
